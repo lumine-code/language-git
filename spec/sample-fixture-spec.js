@@ -43,6 +43,18 @@ describe("Git sample fixtures", () => {
     expect(editor.languageMode.tree.rootNode.hasError).toBe(false);
   });
 
+  it("parses and highlights a final gitattributes comment without a newline", async () => {
+    const editor = await lumine.workspace.open();
+    editor.setGrammar(lumine.grammars.grammarForScopeName("source.gitattributes"));
+    editor.setText("*.c text\n# trailing comment");
+    await editor.whenGrammarSettled();
+
+    expect(editor.languageMode.tree.rootNode.hasError).toBe(false);
+    expect(editor.scopeDescriptorForBufferPosition([1, 3]).getScopesArray()).toContain(
+      "comment.line.gitattributes",
+    );
+  });
+
   it("parses git-rebase-todo without error", async () => {
     const editor = await lumine.workspace.open(path.join(__dirname, "fixtures", "git-rebase-todo"));
     const languageMode = editor.getBuffer().getLanguageMode();

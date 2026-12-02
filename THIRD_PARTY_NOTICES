@@ -154,6 +154,9 @@ Revision: v0.1.6
 Parser source: github:ObserverOfTime/tree-sitter-gitattributes#v0.1.6
 Resolved commit: 0750b5904f37d6b2f47f6e4655001c2c35a172ec
 
+Parser source: github:ObserverOfTime/tree-sitter-gitattributes#8aa2846322d8d4f0711156418a51edcb149ff66a
+Resolved commit: 8aa2846322d8d4f0711156418a51edcb149ff66a
+
 Original file: LICENSE
 
 Copyright (c) 2022 ObserverOfTime
