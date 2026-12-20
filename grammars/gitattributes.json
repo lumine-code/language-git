@@ -10,7 +10,7 @@
   },
   "treeSitter": {
     "parserSource": "github:ObserverOfTime/tree-sitter-gitattributes#8aa2846322d8d4f0711156418a51edcb149ff66a",
-    "wasmBuildTool": "tree-sitter-cli#v0.27.2",
+    "wasmBuildTool": "tree-sitter-cli#v0.27.3",
     "grammar": "gitattributes.wasm",
     "highlightsQuery": "gitattributes-highlights.scm"
   }
