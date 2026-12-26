@@ -1,15 +1,11 @@
-const { describe, beforeEach, afterEach, it } = require("node:test");
+const { describe, beforeEach, it } = require("node:test");
 const assert = require("node:assert/strict");
 describe("Git rebase upstream parser regressions", () => {
   let editor;
 
-  beforeEach(async () => {
-    await lumine.packages.activatePackage("language-git");
-    editor = await lumine.workspace.open();
-    editor.setGrammar(lumine.grammars.grammarForScopeName("text.git-rebase"));
+  beforeEach(async (t) => {
+    editor = await globalThis.grammarFixtures.open(t, "language-git", "text.git-rebase");
   });
-
-  afterEach(() => editor?.destroy());
 
   it("accepts semicolon comments alongside hash comments", async () => {
     editor.setText("; Choose commits\n# Another comment\npick 6a635bd Example\n");
