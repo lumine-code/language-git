@@ -1,3 +1,5 @@
+const { describe, beforeEach, it } = require("node:test");
+const assert = require("node:assert/strict");
 // Pins the file types the Gitignore grammar claims.
 //
 // `.dockerignore`, `.eslintignore`, `.npmignore` and `.prettierignore` are all
@@ -33,8 +35,8 @@ describe("Gitignore grammar file types", () => {
 
   it("claims every ignore file that uses gitignore syntax", () => {
     const grammar = lumine.grammars.grammarForScopeName("source.gitignore");
-    expect(grammar).toBeTruthy();
-    expect(grammar.fileTypes.slice().sort()).toEqual(IGNORE_TYPES.slice().sort());
+    assert.ok(grammar);
+    assert.deepEqual(grammar.fileTypes.slice().sort(), IGNORE_TYPES.slice().sort());
   });
 
   it("scopes ignore patterns, comments and negation", async () => {
@@ -43,11 +45,13 @@ describe("Gitignore grammar file types", () => {
     lumine.grammars.assignLanguageMode(editor.getBuffer(), "source.gitignore");
     await editor.languageMode.ready;
 
-    expect(editor.scopeDescriptorForBufferPosition([0, 2]).scopes).toContain(
-      "comment.line.gitignore",
+    assert.ok(
+      editor.scopeDescriptorForBufferPosition([0, 2]).scopes.includes("comment.line.gitignore"),
     );
-    expect(editor.scopeDescriptorForBufferPosition([2, 0]).scopes).toContain(
-      "keyword.operator.negation.gitignore",
+    assert.ok(
+      editor
+        .scopeDescriptorForBufferPosition([2, 0])
+        .scopes.includes("keyword.operator.negation.gitignore"),
     );
   });
 });

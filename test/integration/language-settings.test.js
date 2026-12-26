@@ -1,7 +1,8 @@
+const { describe, beforeEach, afterEach, it } = require("node:test");
+const assert = require("node:assert/strict");
 describe("language-git editing defaults", () => {
   let editor;
   beforeEach(async () => {
-    jasmine.useRealClock();
     await lumine.packages.activatePackage("language-source");
     await lumine.packages.activatePackage("language-git");
 
@@ -18,10 +19,10 @@ describe("language-git editing defaults", () => {
     await editor.whenGrammarSettled();
     await editor.toggleLineCommentsForBufferRows(0, editor.getLastBufferRow());
     await editor.whenGrammarSettled();
-    expect(editor.lineTextForBufferRow(0)).toBe("# generated/");
+    assert.equal(editor.lineTextForBufferRow(0), "# generated/");
     await editor.toggleLineCommentsForBufferRows(0, editor.getLastBufferRow());
     await editor.whenGrammarSettled();
-    expect(editor.getText()).toBe("generated/");
+    assert.equal(editor.getText(), "generated/");
   });
 
   it("uses the correct comment operation in source.gitattributes", async () => {
@@ -30,9 +31,9 @@ describe("language-git editing defaults", () => {
     await editor.whenGrammarSettled();
     await editor.toggleLineCommentsForBufferRows(0, editor.getLastBufferRow());
     await editor.whenGrammarSettled();
-    expect(editor.lineTextForBufferRow(0)).toBe("# *.txt text");
+    assert.equal(editor.lineTextForBufferRow(0), "# *.txt text");
     await editor.toggleLineCommentsForBufferRows(0, editor.getLastBufferRow());
     await editor.whenGrammarSettled();
-    expect(editor.getText()).toBe("*.txt text");
+    assert.equal(editor.getText(), "*.txt text");
   });
 });

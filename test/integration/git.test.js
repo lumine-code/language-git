@@ -1,3 +1,5 @@
+const { describe, beforeEach, it } = require("node:test");
+const assert = require("node:assert/strict");
 describe("Git Tree-sitter grammars", () => {
   beforeEach(async () => {
     await lumine.packages.activatePackage("language-git");
@@ -20,7 +22,7 @@ describe("Git Tree-sitter grammars", () => {
       "source.gitattributes",
       "source.gitignore",
     ]) {
-      expect(lumine.grammars.grammarForScopeName(scopeName).type).toBe("tree-sitter");
+      assert.equal(lumine.grammars.grammarForScopeName(scopeName).type, "tree-sitter");
     }
   });
 
@@ -30,21 +32,30 @@ describe("Git Tree-sitter grammars", () => {
       "Refine parser selection\n\nSigned-off-by: Ada Lovelace <ada@example.com>\n",
     );
 
-    expect(editor.languageMode.tree.rootNode.hasError).toBe(false);
-    expect(editor.scopeDescriptorForBufferPosition([0, 2]).getScopesArray()).toContain(
-      "markup.heading.git-commit",
+    assert.equal(editor.languageMode.tree.rootNode.hasError, false);
+    assert.ok(
+      editor
+        .scopeDescriptorForBufferPosition([0, 2])
+        .getScopesArray()
+        .includes("markup.heading.git-commit"),
     );
-    expect(editor.scopeDescriptorForBufferPosition([2, 2]).getScopesArray()).toContain(
-      "entity.name.tag.trailer.git-commit",
+    assert.ok(
+      editor
+        .scopeDescriptorForBufferPosition([2, 2])
+        .getScopesArray()
+        .includes("entity.name.tag.trailer.git-commit"),
     );
   });
 
   it("highlights rebase commands", async () => {
     const editor = await editorFor("text.git-rebase", "pick c0ffeee Refine parser selection\n");
 
-    expect(editor.languageMode.tree.rootNode.hasError).toBe(false);
-    expect(editor.scopeDescriptorForBufferPosition([0, 1]).getScopesArray()).toContain(
-      "keyword.control.git-rebase",
+    assert.equal(editor.languageMode.tree.rootNode.hasError, false);
+    assert.ok(
+      editor
+        .scopeDescriptorForBufferPosition([0, 1])
+        .getScopesArray()
+        .includes("keyword.control.git-rebase"),
     );
   });
 
@@ -67,13 +78,19 @@ describe("Git Tree-sitter grammars", () => {
     const layers = editor.languageMode
       .getAllInjectionLayers()
       .filter((layer) => layer.grammar.scopeName === "text.git-rebase");
-    expect(layers.length).toBe(2);
+    assert.equal(layers.length, 2);
     for (const row of [4, 6]) {
-      expect(editor.scopeDescriptorForBufferPosition([row, 3]).getScopesArray()).toContain(
-        "keyword.control.git-rebase",
+      assert.ok(
+        editor
+          .scopeDescriptorForBufferPosition([row, 3])
+          .getScopesArray()
+          .includes("keyword.control.git-rebase"),
       );
-      expect(editor.scopeDescriptorForBufferPosition([row, 0]).getScopesArray()).not.toContain(
-        "text.git-rebase",
+      assert.ok(
+        !editor
+          .scopeDescriptorForBufferPosition([row, 0])
+          .getScopesArray()
+          .includes("text.git-rebase"),
       );
     }
   });

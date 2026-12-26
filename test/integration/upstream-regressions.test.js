@@ -1,3 +1,5 @@
+const { describe, beforeEach, afterEach, it } = require("node:test");
+const assert = require("node:assert/strict");
 describe("Git rebase upstream parser regressions", () => {
   let editor;
 
@@ -11,11 +13,14 @@ describe("Git rebase upstream parser regressions", () => {
 
   it("accepts semicolon comments alongside hash comments", async () => {
     editor.setText("; Choose commits\n# Another comment\npick 6a635bd Example\n");
-    expect(await editor.whenGrammarSettled()).toBe(true);
+    assert.equal(await editor.whenGrammarSettled(), true);
     const root = editor.getSyntaxNodeAtBufferPosition([0, 0], (node) => !node.parent);
-    expect(root.hasError).toBe(false);
-    expect(editor.scopeDescriptorForBufferPosition([0, 2]).getScopesArray()).toContain(
-      "comment.line.git-rebase",
+    assert.equal(root.hasError, false);
+    assert.ok(
+      editor
+        .scopeDescriptorForBufferPosition([0, 2])
+        .getScopesArray()
+        .includes("comment.line.git-rebase"),
     );
   });
 });
